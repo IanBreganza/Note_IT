@@ -1,0 +1,169 @@
+<?php
+session_start();
+require '../config/connection.php';
+
+// Check if the form is submitted
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Retrieve the user ID from the session
+    if (isset($_SESSION['user_id'])) {
+        $user_id = $_SESSION['user_id'];
+    } else {
+        // Redirect to login page if no user is logged in
+        header("Location: ../login.php");
+        exit();
+    }
+
+    // Fetch the notes details
+    $noteId = $_POST['note_id'];
+    $tagID = $_POST['tag_id'];
+    $noteTitle = $_POST['note_Title'];
+    $noteContent = $_POST['note_Content'];
+    $noteTag = $_POST['note_Tag'];
+    $color = $_POST['favcolor'];
+
+    // Check if the tag is "Other" and use the custom tag if provided
+    if ($noteTag === 'Other' && !empty($_POST['other_Tag'])) {
+        $noteTag = $_POST['other_Tag'];
+    }
+
+    // Check if the tag already exists in the database
+    $query = "SELECT tag_id, tag_color FROM tags WHERE tag_name = ? AND user_id = ? LIMIT 1";
+    $stmt = $connection->prepare($query);
+    $stmt->bind_param('si', $noteTag, $user_id);
+    $stmt->execute();
+    $stmt->store_result();
+
+    if ($stmt->num_rows > 0) {
+        // If the tag exists, fetch the existing color
+        $stmt->bind_result($tagID, $existingColor);
+        $stmt->fetch();
+
+        // Here you can decide if you want to change the color
+        // For example, if the new color is different from the existing one:
+        if ($existingColor !== $color) {
+            // Update the color in the notes table
+            $updateColorQuery = "UPDATE tags SET tag_color = ? WHERE tag_name = ? AND user_id = ?";
+            $updateStmt = $connection->prepare($updateColorQuery);
+            $updateStmt->bind_param('ssi', $color, $noteTag, $user_id);
+            $updateStmt->execute();
+            $updateStmt->close();
+        }
+    } else {
+        // If the tag does not exist, add it to the tags table
+        $addTagQuery = "INSERT INTO tags (tag_name, tag_color, user_id) VALUES (?, ?, ?)";
+        $addTagStmt = $connection->prepare($addTagQuery);
+        $addTagStmt->bind_param('ssi', $noteTag, $color, $user_id);
+        $addTagStmt->execute();
+        $tagID = $addTagStmt->insert_id;
+        $addTagStmt->close();
+    }
+
+    $stmt->close();
+
+    if (empty($noteId)) {
+        // Add a new note
+        $query = "INSERT INTO notes (NoteTitle, content, TagID, user_id, NoteTag, color) VALUES (?, ?, ?, ?, ?, ?)";
+        $stmt = $connection->prepare($query);
+        $stmt->bind_param('ssiiss', $noteTitle, $noteContent, $tagID, $user_id, $noteTag, $color);
+
+        //Checking if other containers in tasks has the same tag
+        $query3 = "SELECT tagid FROM tasks WHERE tagid = ? AND userid = ?";
+        $stmt3 = $connection->prepare($query3);
+        $stmt3->bind_param('ii', $tagID, $user_id);
+        $stmt3->execute();
+        $stmt3->store_result();
+
+        if ($stmt3->num_rows != 0) {
+            // If the tag exists, update the color of other containers
+            $updateColorQuery = "UPDATE tasks SET color = ? WHERE tagid = ? AND userid = ?";
+            $updateStmt = $connection->prepare($updateColorQuery);
+            $updateStmt->bind_param('sii', $color, $tagID, $user_id);
+            $updateStmt->execute();
+            $updateStmt->close();
+        }
+        $stmt3->close();
+
+        //Checking if other containers in notes has the same tag
+        $query4 = "SELECT TagID FROM notes WHERE TagID = ? AND user_id = ?";
+        $stmt4 = $connection->prepare($query4);
+        $stmt4->bind_param('ii', $tagID, $user_id);
+        $stmt4->execute();
+        $stmt4->store_result();
+
+        if ($stmt4->num_rows != 0) {
+            // If the tag exists, update the color of other containers
+            $updateColorQuery = "UPDATE notes SET color = ? WHERE TagID = ? AND user_id = ?";
+            $updateStmt = $connection->prepare($updateColorQuery);
+            $updateStmt->bind_param('sii', $color, $tagID, $user_id);
+            $updateStmt->execute();
+            $updateStmt->close();
+        }
+        $stmt4->close();
+
+        $_SESSION['toast_message'] = "Note added successfully!";
+        $_SESSION['type'] = "success";
+
+    } else {
+        // Update an existing note
+        $query = "UPDATE notes SET NoteTitle = ?, content = ?, NoteTag = ?, color = ?, TagID = ? WHERE note_id = ? AND user_id = ?";
+        $stmt = $connection->prepare($query);
+        $stmt->bind_param('ssssiii', $noteTitle, $noteContent, $noteTag, $color, $tagID, $noteId, $user_id); // Change to correct binding
+
+        // Update an existing tag
+        $query2 = "UPDATE tags SET tag_name = ?, tag_color = ? WHERE tag_id = ? AND user_id = ?";
+        $stmt2 = $connection->prepare($query2);
+        $stmt2->bind_param('ssii', $taskTag, $color, $tagId, $user_id);
+        $stmt2->execute();
+        $stmt2->close();
+
+        //Checking if other containers in tasks has the same tag
+        $query3 = "SELECT tagid FROM tasks WHERE tagid = ? AND userid = ?";
+        $stmt3 = $connection->prepare($query3);
+        $stmt3->bind_param('ii', $tagID, $user_id);
+        $stmt3->execute();
+        $stmt3->store_result();
+
+        if ($stmt3->num_rows != 0) {
+            // If the tag exists, update the color of other containers
+            $updateColorQuery = "UPDATE tasks SET color = ? WHERE tagid = ? AND userid = ?";
+            $updateStmt = $connection->prepare($updateColorQuery);
+            $updateStmt->bind_param('sii', $color, $tagID, $user_id);
+            $updateStmt->execute();
+            $updateStmt->close();
+        }
+        $stmt3->close();
+
+        //Checking if other containers in notes has the same tag
+        $query4 = "SELECT TagID FROM notes WHERE TagID = ? AND user_id = ?";
+        $stmt4 = $connection->prepare($query4);
+        $stmt4->bind_param('ii', $tagID, $user_id);
+        $stmt4->execute();
+        $stmt4->store_result();
+
+        if ($stmt4->num_rows != 0) {
+            // If the tag exists, update the color of other containers
+            $updateColorQuery = "UPDATE notes SET color = ? WHERE TagID = ? AND user_id = ?";
+            $updateStmt = $connection->prepare($updateColorQuery);
+            $updateStmt->bind_param('sii', $color, $tagID, $user_id);
+            $updateStmt->execute();
+            $updateStmt->close();
+        }
+        $stmt4->close();
+
+        $_SESSION['toast_message'] = "Note updated successfully!";
+        $_SESSION['type'] = "success";
+    }
+
+    // Execute the statement
+    if (!$stmt->execute()) {
+        $_SESSION['toast_message'] = "Error executing query: " . $stmt->error;
+        $_SESSION['type'] = "error";
+    } 
+
+    $stmt->close();
+
+    // Redirect back to the notes page
+    header("Location: ../Notes.php?id=$user_id");
+    exit();
+}
+?>

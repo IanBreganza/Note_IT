@@ -1,0 +1,131 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    height: 100vh;
+    font-family: 'League Spartan';
+    color: #ecdfcc;
+    background-color: #697565;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.up{
+    background-color: black;
+    height: auto;
+}
+.logo{
+    width: 20%;
+    display: flex;
+    align-items: center;
+    background-size:cover;
+    background-repeat: no-repeat;
+}
+.logo img{
+    margin: 0.5rem 0.5rem 0.5rem;
+    width: 30%;
+    cursor: pointer;
+}
+a{
+    text-decoration: none;
+    color: #ECDFCC;
+}
+.logo h3{
+    margin-left: -4rem;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1.5rem;
+} 
+
+.Login-Container {
+    width: 400px;
+    height: 70vh;
+    background-color: #3c3d37; 
+    border-radius: 5px; 
+    text-align: center;
+    margin-top: -120px;
+  }
+  
+  .Login-Wrapper {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .Login-Wrapper h1 {
+    margin: 20px;
+  }
+
+  .Login-Wrapper p {
+    margin: 15px;
+  }
+  
+  .Login-Container form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  
+  .Login-Container input[type="email"], .Login-Container input[type="password"] {
+    width: 80%;
+    height: 40px;
+
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #ECDFCC;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+
+  }
+  
+  .Login-Container button[type="submit"] {
+    width: 80%;
+    height: 40px;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #ECDFCC;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    cursor: pointer;
+    font-family: 'League Spartan';
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .Login-Container button[type="submit"]:hover {
+    background-color: #ecdfcc;
+    color: #FFFFFF;
+  }
+
+  .Login-Container input[type="checkbox"] {
+    accent-color: #ECDFCC;
+    border: 1px solid #ECDFCC;
+  }
+
+  .Login-Container label {
+    display: block;
+    text-align: justify;
+    width: 300px;
+    font-size: 20px;
+  }
+
+  .Login-Container a {
+    text-decoration: none;
+    color: #ECDFCC;
+    cursor: pointer;
+  }
+  
+  .Login-Container a:hover {
+    text-decoration: underline;
+    color: #FFFFFF;
+  }

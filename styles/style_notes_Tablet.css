@@ -1,0 +1,1009 @@
+@media (min-width: 768px) and (max-width: 1023px){
+
+    .burger img{
+        display: none;
+    }
+    .sidebar{
+        display: none;
+        }
+    *{
+        padding: 0;
+        margin: 0;
+    }
+    body{
+        height: 100vh;
+        font-family: 'League Spartan';
+        color: #ecdfcc;
+        background-color: #697565;
+        overflow: hidden;
+    }
+    
+    .up{
+        background-color: #181C14;
+        height: auto;
+    }
+    .logo{
+        width: 20%;
+        display: flex;
+        align-items: center;
+        background-size:cover;
+        background-repeat: no-repeat;
+    }
+    .logo img{
+        margin: 0.2rem 0.2rem 0.2rem;
+        width: 30%;
+        cursor: pointer;
+    }
+    a{
+        text-decoration: none;
+        color: #ECDFCC;
+    }
+    .logo h3{
+        margin-left: -4rem;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 1.5rem;
+    }
+    .main-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 93vh;
+    }
+    .nav-main {
+        width: 17%;
+        height: 100%; /* Take full height of the container */
+        overflow: hidden; /* Prevent scrolling on the sidebar */
+    }
+    .nav-container{
+        width: 100%;
+        height: 90.32vh;
+        border-radius: 10px;
+        background-color: #3C3D37;
+        margin-top: 0.9rem;
+    }
+    .nav-logo{
+        border-bottom: 8px solid;
+        border-color: #697565;
+        height: 5%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+    }
+    .nav-logo img{
+        margin: 0.5rem 1rem 0.5rem;
+        width: 20%;
+        cursor: pointer;
+    }
+    .nav-logo h3{
+        margin-left: -4.5rem;
+    }
+    .nav-style{
+        border-bottom: 2px solid;
+        border-color: #697565;
+        height: 5%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+    }
+    .nav-style img{
+        margin: 0.57rem 0.30rem 0.57rem;
+        width: 20%;
+        cursor: pointer;
+    }
+    .nav-style:hover{
+        background-color: black;
+    }
+    .settings{
+        border: 2px solid red;
+        display: flex;
+        align-items: center;
+    }
+    .nav-settings{
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+    }
+    .nav-settings img{
+        margin: 0.5rem 1rem 0.5rem;
+        width: 20%;
+    }
+    .nav-settings h3{
+        margin-left: -4.5rem;
+    }
+    
+    .content-container {
+        width: 80%;
+        height: 97%;
+        overflow: hidden; /* Prevent scrolling on the content-container */
+        padding: 0.5rem;
+        margin-top: -20px;
+        position: flex;
+    }
+    .greeting-container{
+        width: 100%;
+        height: 7%;
+        margin: 0.5rem 0 0.5rem;
+        background-color: #3C3D37;
+        display: flex;
+        align-items: center;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+    
+    .greeting-container h1{
+        margin: 0.5rem 0.5rem 0.5rem;
+        font-size: 1.2rem;
+    }
+    /* some adjustments here */
+    .contents{
+        height: calc(100% - 5.5rem);
+        background-color: #3C3D37;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        overflow-y: auto; 
+        overflow-x: hidden;
+        padding: 1rem;
+    }
+    ::-webkit-scrollbar {
+        width: 8px; 
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: transparent; 
+        border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: #3C3D37; 
+        border-radius: 10px; 
+    }
+    /* added some changes */
+    .search {
+        position: sticky;
+        top: -20px; 
+        z-index: 0; 
+        width: 85%; 
+        margin-bottom: 10px;
+        background-color: #3C3D37;
+        padding: 9px;
+        margin: 0 auto 10px;
+    }
+    .search input{
+        position: sticky;
+        z-index: 0;
+        margin: 0.25rem 0.25rem 0.25rem;
+        width:96%;
+        border-radius: 10px;
+        background-color: #3C3D37;
+        border-color: #ECDFCC;
+        padding: 0.5rem 0.5rem 0.5rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    ::placeholder{
+        color: #ECDFCC;
+    }
+    input:focus::placeholder{
+        color: blue;
+    }
+    .Title{
+        margin: 2rem 0.5rem 0.3rem;
+    }
+    .notes {
+        display: flex;
+        flex-wrap: wrap; 
+        width: 100%; 
+    }
+    
+    .note-container {
+        background-color: #697565;
+        border-radius: 10px;
+        width: 25%;
+        margin: 0.5rem;
+    }
+        /*  start of fullscreen button styling */
+    .fullscreen-btn {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        padding: 5px 10px;
+        background-color: #000000;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        z-index: 1000;
+        display: none; /* Hidden by default */
+    }
+    .note-container {
+        position: relative;
+        transition: all 0.3s ease-in-out;
+    }
+    .note-container .note-content.editable + .fullscreen-btn,
+    .note-container .note-title h3.editable + .fullscreen-btn {
+        display: block;
+    }
+    .note-container.fullscreen-mode {
+        position: fixed;
+        top: 10%;
+        left: 10%;
+        width: 80vw; 
+        height: 80vh; 
+        z-index: 9999;
+        background-color: #697565;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        overflow: auto;
+    }
+
+    .note-container.fullscreen-mode .note-content {
+        height: auto;
+        padding: 10px;
+    }
+    /* END OF FULLSCREEN STYULES  */
+    
+    .note-title {
+        display: flex;
+        width: 100%;
+        border-bottom: 2px solid #3C3D37;
+        font-weight: bold;
+        color: #ECDFCC; 
+    }
+    .note-title h3{
+        padding: 0.5rem 0.5rem 0.5rem;
+    }
+    .note-title img{
+        width: 15%;
+        margin-left: auto;
+        padding-right: 0.5rem;
+    }
+    
+    .trashcan {
+        transition: opacity 0.3s ease;
+    }
+    
+    .note-content {
+        color: #ECDFCC;
+        padding: 0.5rem 0.5rem 0.5rem;
+    }
+    
+    .tasks {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%; 
+    }
+    
+    .task-container {
+        background-color: #697565;
+        border-radius: 10px;
+        width: 47%;
+        margin: 0.5rem;
+        overflow: hidden;
+    }
+    
+    .task-title {
+        width: 100%;
+        border-bottom: 2px solid #3C3D37;
+        font-weight: bold;
+        color: #ECDFCC; 
+    }
+    .task-title{
+        display: flex;
+    }
+    .task-title img {
+        width: 1.5rem; /* Control the image size */
+        margin-left: auto;
+        padding-right: 1rem;
+    }
+    .task-title h3{
+        padding: 0.5rem 0.5rem 0.5rem;
+    }
+    
+    .task-content {
+        color: #ECDFCC;
+        padding: 0.5rem 0.5rem 0.5rem;
+        min-height: 10vh;
+        max-height: 10vh;
+    }
+    /* PLANNER */
+    .PlansForToday-Box{
+        border-radius: 10px;
+        background-color: #697565;
+        height: 100px;
+        width: 50%;    
+        padding: 5px;
+        border:#3C3D37 solid 5px;
+        margin-top: 5px;
+        margin-bottom: 5px;  
+    }
+    
+    .bg-box{
+        align-items: center;
+        border-radius: 10px;
+        background-color: #697565;
+        width: 50%;
+        padding: 5px;
+        border: #3C3D37 solid 5px;
+        border:#3C3D37 solid 5px;
+        margin-top: 5px;
+        margin-bottom: 5px;
+    
+    }
+    
+    .planner {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%; 
+    }
+    
+    .planner-container {
+        background-color: #697565;
+        border-radius: 10px;
+        width: 25%;
+        margin: 0.5rem; 
+    }
+    
+    .planner-title {
+        width: 100%;
+        border-bottom: 2px solid #3C3D37;
+        font-weight: bold;
+        color: #ECDFCC; 
+    }
+    .planner-title h3{
+        padding: 0.5rem 0.5rem 0.5rem;
+    }
+    
+    .planner-content {
+        color: #ECDFCC;
+        padding: 0.5rem 0.5rem 0.5rem;
+    }
+    /*======>>     Planner Calendar     <<======*/
+    
+    .wrapper{
+        
+        width: 100%;
+        background: #ECDFCC;
+        border-radius: 10px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        
+      }
+    
+      .wrapper header{
+        display: flex;
+        align-items: center;
+        padding: 25px 30px 10px;
+        justify-content: space-between;
+      }
+      header .icons{
+        display: flex;
+      }
+      header .icons span{
+        height: 38px;
+        width: 38px;
+        margin: 0 1px;
+        cursor: pointer;
+        color: #878787;
+        text-align: center;
+        line-height: 38px;
+        font-size: 1.9rem;
+        user-select: none;
+        border-radius: 50%;
+      }
+      .icons span:last-child{
+        margin-right: -10px;
+      }
+      header .icons span:hover{
+        background: #f2f2f2;
+      }
+      header .current-date{
+        font-size: 1.45rem;
+        font-weight: 500;
+        color: #000000;
+      }
+      .calendar{
+        padding: 20px;
+      }
+      .calendar ul{
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+        text-align: center;
+      }
+      .calendar .days{
+        margin-bottom: 20px;
+      }
+      .calendar li{
+        color: #333;
+        width: calc(100% / 7);
+        font-size: 1.07rem;
+      }
+      .calendar .weeks li{
+        font-weight: 500;
+        cursor: default;
+      }
+      .calendar .days li{
+        z-index: 1;
+        cursor: pointer;
+        position: relative;
+        margin-top: 30px;
+      }
+      .days li.inactive{
+        color: #aaa;
+      }
+      .days li.active{
+        color: #fff;
+      }
+      .days li::before{
+        position: absolute;
+        content: "";
+        left: 50%;
+        top: 50%;
+        height: 40px;
+        width: 40px;
+        z-index: -1;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .days li.active::before{
+        background: #9B59B6;
+      }
+      .days li:not(.active):hover::before{
+        background: #f2f2f2;
+      }
+    
+    
+    /* Paswwrods */
+.password-show {
+    width: 50%;
+    height: 30px;
+    font-family: 'League Spartan';
+    font-size: 18px;
+    color: #ecdfcc;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: center;
+    display: block; 
+    margin: 0 auto;  
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+#createTaskButton {
+    width: 30%;
+    height: 30px;
+    font-family: 'League Spartan';
+    font-size: 18px;
+    color: #ecdfcc;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: center;
+    display: block;    
+    margin: -5% 68% 0;
+    margin-bottom: 2rem;   
+}
+
+.password-h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.password {
+    flex-wrap: wrap;
+    width: 100%; 
+}
+
+.password-content-container {
+        width: 90%;
+        height: 97%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 0.5rem;
+        position: flex;    
+}
+
+.password-title {
+    width: 100%;
+    border-bottom: 2px solid #3C3D37;
+    font-weight: bold;
+    color: #ECDFCC; 
+}
+.password-title h3{
+    padding: 0.5rem 0.5rem 0.5rem;
+}
+
+.password-content {
+    color: #ECDFCC;
+    padding: 0.5rem 0.5rem 0.5rem;
+}
+
+.password-entry-form {
+    height: 45%;
+    background-color: #3C3D37;
+    overflow-y: auto; 
+    overflow-x: hidden;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.password-entry-form h2{
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.password-entry-form p {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    width: 90%; 
+    text-align: left; 
+    margin-left:5px;
+    margin-top: 0.5rem;
+}
+.enter-info {
+    border-radius: 10px;
+    width: 90%;
+    background-color: #ECDFCC;
+    border-color: #000000;
+    padding: 0.5rem 0.5rem 0.5rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.enter-info::placeholder {
+    color: #000000; 
+    opacity: 1;
+}
+.edit-password-form{
+    height: 55%;
+    background-color: #3C3D37;
+    overflow: hidden;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+}
+.edit-password-form h2{
+    margin-bottom: 1rem;
+}
+.edit-password-form p{
+    margin-top: 5px;
+    margin-bottom: 5px;
+    width: 90%; 
+    text-align: left; 
+    margin-left:5px;
+    margin-top: 0.5rem;
+}
+.edit-info {
+    border-radius: 10px;
+    width: 90%;
+    background-color: #ECDFCC;
+    border-color: #000000;
+    padding: 0.5rem 0.5rem 0.5rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.update-info-btn, .cancle-update-btn {
+    padding-top: 20px;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    padding: 10px 20px;
+    color: #ECDFCC;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 50%;
+    margin-top: 1rem;
+    margin-left: 1rem;
+}
+.passwords-view-title {
+    height: 7%;
+    text-align: center; 
+    margin: 0 auto; 
+    width: 100%; 
+    color: #ECDFCC; 
+    font-weight: bold;
+    margin-top: 2rem;
+    padding-top:1rem;
+    margin-bottom: 1rem;
+    background-color: #3C3D37; 
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+ 
+.button-group{
+    display: flex;
+}
+.edit-btn, .show-btn {
+    padding-top: 20px;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    padding: 10px 20px;
+    color: #ECDFCC;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 50%;
+    margin-top: 1rem;
+    margin-left: 1rem;
+}  
+.delete-btn{
+    padding-top: 20px;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    padding: 10px 20px;
+    color: #ECDFCC;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%;
+    margin-top: 1rem;
+    margin-left: 1rem;
+}
+.add-password-btn {
+background-color: #697565;
+border: 2px solid #ECDFCC;
+padding: 10px 20px;
+color: #ECDFCC;
+font-family: 'League Spartan', sans-serif;
+font-size: 13px;
+cursor: pointer;
+border-radius: 5px;
+width: 50%;
+text-align: center;
+margin-top: 1rem;
+}
+
+.password-tile{
+    height: 45%;
+    background-color: #3C3D37;
+    overflow-y: auto; 
+    overflow-x: hidden;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center; 
+}
+
+.password-tile h2{
+    margin-bottom: 1rem;
+}
+
+.password-tile p, .password-tile h3{
+    margin-top: 5px;
+    margin-bottom: 5px;
+    width: 90%; 
+    text-align: left; 
+    margin-left:5px;
+    margin-top: 0.5rem;
+}
+    /* Account Manager */
+
+.manager-container {
+    border-radius: 10px;
+    background-color: #697565;
+    width: 100%;
+    min-height: 77vh;
+}
+
+.manager-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.manager-content img[alt="manager"] {
+    height: 120px;
+    width: 120px;
+    margin: 7px;
+}
+
+.info-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 95%;
+}
+
+.basic-info-container,
+.account-info-container {
+    width: 96%;
+    max-width: none;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #3C3D37;
+    border-radius: 10px;
+}
+
+.basic-info-container {
+    align-items: center;
+}
+
+.account-info-container {
+    align-items: center;
+}
+
+.manager-container h3 {
+    text-align: center;
+    margin-bottom: 10px;
+    margin: 10px;
+}
+
+
+.manager-container input[type="text"], 
+.manager-container input[type="date"], 
+.manager-container input[type="password"], 
+.manager-container input[type="email"] {
+    width: 94%;
+    height: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #ECDFCC;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+  }
+
+.manager-container label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.manager-container button {
+    display: flex;
+    width: 15%;
+    height: 18px;
+    padding: 18px;
+    border-radius: 9px;
+    font-size: 18px;
+    font-family: 'League Spartan';
+    font-weight: bold;
+    color: #ECDFCC;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.basic-info select[id="sex"] {
+    width: 100%;
+    height: 34px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: 'League Spartan';
+    color: #ECDFCC;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+  }
+
+.error{
+    color: red; 
+    display: none;
+}
+/* settings test */
+
+.settings {
+    display: flex;
+    flex-wrap: wrap; 
+    width: 100%; 
+}
+
+.settings-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #697565;
+    border-radius: 8px;
+    width: 95%;
+    margin: 0.8rem 0;
+    padding: 15px;
+
+    img{
+        width: 10%;
+    }
+}
+
+.settings-title {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-weight: bold;
+    color: #ECDFCC; 
+}
+.settings-title h3{
+    padding: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.settings-title p {
+    font-size: 0.8rem;
+    padding-left: 0.5rem;
+    color: #ECDFCC;
+}
+
+.settings-container img{
+    width: 7%;
+}
+    
+/* FAQ font part */
+/* Same as phone part cause why not */
+/* FAQ */
+.faqs h1 {
+    font-size: 30px;
+}
+/* TItles */
+.faqs-sections h1 {
+    font-size: 25px;
+}
+/* Content Title */
+.faqs-title h3{
+    font-size: 15px;
+}
+
+}
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
+}
+
+.tag-selection select, .color-selection input {
+    width: 100px;
+    padding: 5px;
+    border: 2px solid #ecdfcc;
+    background-color: #697565;
+    border-radius: 3px;
+    font-size: 16px;
+    font-family: 'League Spartan';
+    color: #ecdfcc;
+    margin-left: 20px;
+}
+.modal-content {
+    background-color: #3C3D37;
+    margin: auto;
+    padding: 20px;
+    border: 2px solid #ecdfcc;
+    width: 80%;
+    border-radius: 9px;
+    min-height: 300px;
+}
+
+.close {
+    color: #ecdfcc;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+.modal-content label {
+    font-size: 16px;
+    color: #ecdfcc;
+    margin-top: 10px;
+    margin-bottom: -10px;
+}
+
+.modal-content input[type="text"], 
+.modal-content textarea {
+    width: 93.5%;
+    padding: 10px;
+    margin-top: 5px;
+    background-color: #ECDFCC;
+    border: 2px solid #3C3D37;
+    border-radius: 5px;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 14px;
+    color: #3C3D37;
+}
+
+.modal-content textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.modal-content button[type="submit"] {
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    padding: 10px 20px;
+    color: #ECDFCC;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.modal-content button[type="submit"]:hover {
+    background-color: #5a6550; /* Slightly darker on hover */
+}
+
+.delete-modal-content {
+    background-color: #3C3D37;
+    margin: auto;
+    padding: 20px;
+    border: 2px solid #ecdfcc;
+    width: 20%;
+    border-radius: 9px;
+    min-height: 100px;
+    text-align: center;
+}
+
+
+.delete-modal-content button {
+    background-color: #9e1212;
+    border: 2px solid #ECDFCC;
+    padding: 10px 20px;
+    color: #ECDFCC;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.delete-modal-content button[id="confirmDelete"]:hover {
+    background-color: #700a0a; /* Slightly darker on hover */
+}
+
+.delete-modal-content button[id="cancelDelete"] {
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    padding: 10px 20px;
+    color: #ECDFCC;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.delete-modal-content button[id="cancelDelete"]:hover {
+    background-color: #5a6550; /* Slightly darker on hover */
+}
+

@@ -1,0 +1,372 @@
+@media (min-width:1024px) {
+
+    *{
+        padding: 0;
+        margin: 0;
+    }
+    body{
+        height: 100vh;
+        font-family: 'League Spartan';
+        color: #ecdfcc;
+        background-color: #697565;
+        overflow: hidden;
+    }
+    .main-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 93vh;
+    }
+
+    .content-container {
+    background-color: #3c3d37;
+    width: 90%;
+    height: 90%;
+    overflow: hidden;
+    border-radius: 9px;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    }
+
+    /* Logo and title Section */
+    .Landing-Page-Navbar{
+        display: flex;
+        align-items: center;
+        margin-bottom: 1%;
+    }
+    .Landing-Page-Navbar img{
+        width: 5%;
+        margin: 0.5rem;
+    }
+
+    .nav-contents{
+        align-items: end;
+        display: flex;
+    }
+
+    /* Main Content */
+    .contents{
+        width: auto;
+        height: 100%;
+        display: flex;
+        margin-top: 0%;
+    }
+    .catchprase-container {
+        width: 40%;
+        display: flex;
+        justify-content: space-between; 
+        align-items: center; 
+    
+    }
+
+    /* Catchphrase styles */
+    .catchprase1 {
+        
+        margin-top: -12%;
+        margin-left: 5%;
+        width: 100%;
+        font-size: 90px;
+    }
+
+    .catchprase2 {
+        font-weight: lighter;
+        margin-top: 5%;
+        margin-left: 5%;
+        width: 100%;      
+        font-size: 30px;
+    }
+
+    /* Buttons */
+    .auth-buttons {
+        margin-top: 3rem;
+        text-align: center;
+    }
+
+    .signup-btn, .login-btn {
+        background-color: #5a6550;
+        color: #ECDFCC;
+        border: none;
+        padding: 12px 24px;
+        margin: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+        font-family: 'League Spartan';
+    }
+
+    .signup-btn:hover, .login-btn:hover {
+        background-color: #50654b;
+    }
+
+    /* desing for the temporary design sa right*/
+    .lpage-image-container {
+        width: 60%;
+        display: flex; 
+        justify-content: center; 
+        align-items:center;
+    }
+    
+    .lpage-image-container img {
+        width: 80%;
+        height: auto;
+        border: none;
+    }
+    
+}
+
+
+/* Tablet Version */
+@media (min-width: 768px) and (max-width: 1023px){
+
+    *{
+        padding: 0;
+        margin: 0;
+    }
+    body{
+        height: 100vh;
+        font-family: 'League Spartan';
+        color: #ecdfcc;
+        background-color: #697565;
+        overflow: hidden;
+    }
+    .main-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 93vh;
+    }
+
+    .content-container {
+    background-color: #3C3D37;
+    width: 90%;
+    height: 90%;
+    overflow: hidden; /* Prevent scrolling on the content-container */
+    padding: 0.5rem;
+    position: flex;
+    }
+
+    .contents {
+        height: 100%;
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 5%;
+    }
+
+    .lpage-image-container {
+        margin-left:0%;
+        width: 100%;
+        display: flex;
+        justify-items: center;
+        align-items: center;
+    }
+
+    /* Logo and title Section */
+    .Landing-Page-Navbar{
+        display: flex;
+        align-items: center;
+        margin: 1%;
+        margin-bottom: 5%;
+        
+    }
+    .Landing-Page-Navbar img{
+        width: 5%;
+        margin: 0.5rem;
+    }
+
+    .nav-contents{
+        align-items: end;
+        display: flex;
+    }
+
+    /* Main Content */
+    .catchprase-container {
+        height: 40%;
+        width: 100%;
+        display: flex;
+        align-items: start; 
+        justify-content: center;
+    }
+
+    .Greetings {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Catchphrase styles */
+    .catchprase1 {
+        
+        margin-top: 5%;
+        margin-left: 5%;
+        width: 100%;
+        font-size: 3rem;
+    }
+
+    .catchprase2 {
+     
+        margin-top: 5%;
+        margin-left: 5%;
+        width: 100%;
+       
+        font-size: 2rem;
+    }
+
+    /* Buttons */
+    .auth-buttons {
+        margin-top: 1rem;
+        text-align: center;
+        
+    }
+
+    .signup-btn, .login-btn {
+        background-color: #5a6550;
+        color: #ECDFCC;
+        border: none;
+        padding: 12px 24px;
+        margin: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+    .signup-btn:hover, .login-btn:hover {
+        background-color: #50654b;
+    }
+
+    /* desing for the temporary design sa right*/
+    .lpage-image-container {
+        width: 100%; 
+        height: 60%; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+    }
+    
+    .lpage-image-container img {
+        width:80%;
+        object-fit: cover; 
+    }
+}
+
+
+
+/* Phone Version */
+@media (min-width: 425px) and (max-width: 767px){
+    *{
+        padding: 0;
+        margin: 0;
+    }
+    body{
+        height: 100vh;
+        font-family: 'League Spartan';
+        color: #ecdfcc;
+        background-color: #697565;
+        overflow: hidden;
+    }
+    .main-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 93vh;
+    }
+
+    .content-container {
+    background-color: #3C3D37;
+    width: 90%;
+    height: 90%;
+    overflow: hidden; /* Prevent scrolling on the content-container */
+    padding: 0.5rem;
+    position: flex;
+    }
+
+    /* Logo and title Section */
+    .Landing-Page-Navbar{
+        display: flex;
+        align-items: center;
+        margin: 1%;
+        margin-bottom: 5%;
+        
+    }
+    .Landing-Page-Navbar img{
+        width: 8%;
+        margin: 0.5rem;
+    }
+
+    .nav-contents{
+        align-items: end;
+        display: flex;
+    }
+
+    /* Main Content */
+    .contents{
+        margin-top: 10%;
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column-reverse;
+        align-items: center
+    }
+    .catchprase-container {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center; 
+    
+    }
+
+    /* Catchphrase styles */
+    .catchprase1 {
+        width: 100%;
+        font-size: 2.5rem;
+    }
+
+    .catchprase2 {
+     
+        margin-top: 5%;
+        width: 100%;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    /* Buttons */
+    .auth-buttons {
+        margin-top: 3rem;
+        text-align: center;
+        
+    }
+
+    .signup-btn, .login-btn {
+        background-color: #5a6550;
+        color: #ECDFCC;
+        border: none;
+        padding: 12px 24px;
+        margin: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+    .signup-btn:hover, .login-btn:hover {
+        background-color: #50654b;
+    }
+
+    /* desing for the temporary design sa right*/
+    .lpage-image-container { 
+        width: 80%; 
+         display: inline;
+        align-items: center; 
+        justify-content: center; 
+    
+    }
+    
+    .lpage-image-container img {
+        width:100%;
+        object-fit: cover; 
+    }
+  
+
+}

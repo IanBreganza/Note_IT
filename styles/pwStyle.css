@@ -1,0 +1,160 @@
+* {
+    padding: 0;
+    margin: 0;
+
+}
+
+body {
+    color: #ecdfcc;
+    background-color: #697565;
+    font-family: 'League Spartan';
+}
+
+.up {
+    background-color: black;
+    height: auto;
+}
+
+.logo{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background-size:cover;
+    background-repeat: no-repeat;
+}
+
+.logo img {
+    margin: 0.5rem 0.5rem 0.5rem;
+    width: 30%;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: #ECDFCC;
+}
+
+.logo h3 {
+    margin-left: -4rem;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1.6rem;
+} 
+
+
+.content-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    margin: 0;
+}
+
+.content-container header {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+
+.signUp-wrapper {
+    width: 330px;
+    height: auto;
+    background: #3c3d37;
+    border-radius: 5px;
+    padding: 50px 35px 10px 35px;
+    font-family: 'League Spartan';
+}
+
+.signUp-container {
+    margin-bottom: 1%;
+    display: flex;
+    flex-direction: column;
+    min-height: 30vh;
+}
+
+.signUp-container a {
+    text-decoration: underline;
+    color: #ECDFCC;
+    cursor: pointer;
+    text-align: center;
+}
+
+.signUp-container p {
+    margin-top: 10px;
+    text-align: center;
+}
+
+
+.signUp-container input[type="text"], .signUp-container input[type="date"], .signUp-container input[type="password"], .signUp-container input[type="email"] {
+    width: 93%;
+    height: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #ECDFCC;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+  }
+
+  .signUp-container select[id="country"] {
+    width: 100%;
+    height: 43px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #ECDFCC;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+  }
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.error{
+    font-size: 15px;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    color: red; 
+    display: none;
+}
+
+.otp-input{
+    display: grid;
+    gap: 10px;
+    justify-content: center;
+    grid-template-columns: repeat(11, auto);
+}
+
+.otp-input input[type="text"]{
+    width: 20px;
+    height: 30px;
+    font-size: 30px;
+    text-align: center;
+    border: 1px solid #3c3d37;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+
+}
+
+#button-container button {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    font-size: 16px;
+    color: #ECDFCC;
+    background-color: #697565;
+    border: 2px solid #ECDFCC;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'League Spartan';
+    margin-left: 45px;
+}
